@@ -17,7 +17,10 @@ def create_schedule(subjects: set[str], teachers: list[Teacher]) -> list[Teacher
     while subjects_bag and teachers_bag:
         max_coverage_teacher = max(
             teachers_bag, 
-            key=lambda teacher: len(subjects_bag.intersection(teacher.can_teach_subjects))
+            key=lambda teacher: (
+                len(subjects_bag.intersection(teacher.can_teach_subjects)),
+                -teacher.age
+            )
         )
         subjects_covered = subjects_bag.intersection(max_coverage_teacher.can_teach_subjects)
         subjects_bag -= subjects_covered
@@ -39,9 +42,9 @@ TEST_CASES = [
             Teacher('Олена', 'Гриценко', 42, 'o.grytsenko@example.com', {'Біологія'})
         ],
         'schedule': [
-            Teacher('Олександр', 'Іваненко', 45, 'o.ivanenko@example.com', {'Математика', 'Фізика'}, {'Математика', 'Фізика'}),
             Teacher('Наталія', 'Шевченко', 29, 'n.shevchenko@example.com', {'Біологія', 'Хімія'}, {'Біологія', 'Хімія'}),
-            Teacher('Сергій', 'Коваленко', 50, 's.kovalenko@example.com', {'Інформатика', 'Математика'}, {'Інформатика'}),
+            Teacher('Дмитро', 'Бондаренко', 35, 'd.bondarenko@example.com', {'Фізика', 'Інформатика'}, {'Фізика', 'Інформатика'}),
+            Teacher('Олександр', 'Іваненко', 45, 'o.ivanenko@example.com', {'Математика', 'Фізика'}, {'Математика'}),
         ],
     },
     {
